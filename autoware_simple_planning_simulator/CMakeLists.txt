@@ -26,6 +26,8 @@ ament_auto_add_library(${PROJECT_NAME} SHARED
   src/simple_planning_simulator/utils/mechanical_controller.cpp
 )
 target_include_directories(${PROJECT_NAME} PUBLIC ${Python3_INCLUDE_DIRS} ${autoware_learning_based_vehicle_model_INCLUDE_DIRS})
+# The learned steer model embeds Python (pybind11), so this library calls the CPython API.
+target_link_libraries(${PROJECT_NAME} ${Python3_LIBRARIES})
 # Node executable
 rclcpp_components_register_node(${PROJECT_NAME}
   PLUGIN "autoware::simulator::simple_planning_simulator::SimplePlanningSimulator"
